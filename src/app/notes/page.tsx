@@ -2,10 +2,12 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { getNotes } from "@/lib/notes";
+import { alternates } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Notes",
   description: "Short notes: one idea, gotcha or explanation at a time.",
+  alternates: alternates("/notes"),
 };
 
 const short = (date: string) => new Date(date).toLocaleDateString("en-GB", { day: "numeric", month: "short" });

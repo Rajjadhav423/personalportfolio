@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { getNote, getNotes } from "@/lib/notes";
 import { formatDate } from "@/lib/blog";
+import { alternates } from "@/lib/site";
 import { Mdx } from "@/components/Mdx";
 
 type Props = { params: Promise<{ slug: string }> };
@@ -15,7 +16,7 @@ export function generateStaticParams() {
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const result = getNote((await params).slug);
-  return result ? { title: result.note.title } : {};
+  return result ? { title: result.note.title, alternates: alternates(`/notes/${result.note.slug}`) } : {};
 }
 
 export default async function NotePage({ params }: Props) {

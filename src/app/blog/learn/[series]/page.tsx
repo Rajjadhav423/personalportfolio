@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
+import { alternates } from "@/lib/site";
 import { getSeriesMetadata, getAllSeries, getSeriesChapterCount } from "@/lib/docs";
 
 type Props = { params: Promise<{ series: string }> };
@@ -13,7 +14,7 @@ export function generateStaticParams() {
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const series = getSeriesMetadata((await params).series);
-  return series ? { title: series.title, description: series.description } : {};
+  return series ? { title: series.title, description: series.description, alternates: alternates(`/blog/learn/${series.slug}`) } : {};
 }
 
 const roman = ["I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X"];

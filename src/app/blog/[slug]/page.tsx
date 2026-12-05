@@ -5,6 +5,7 @@ import { getBlogPost, getBlogPosts, formatDate } from "@/lib/blog";
 import { portfolioData } from "@/data/portfolio";
 import { Mdx } from "@/components/Mdx";
 import { InShort } from "@/components/InShort";
+import { alternates, jsonLd, siteUrl } from "@/lib/site";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -15,14 +16,17 @@ export function generateStaticParams() {
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const post = getBlogPost((await params).slug);
+  const { slug } = await params;
+  const post = getBlogPost(slug);
   if (!post) return {};
-  const { title, summary, image, publishedAt } = post.metadata;
+  const { title, summary, publishedAt } = post.metadata;
+  // Preview image comes from ./opengraph-image.tsx.
   return {
     title,
     description: summary,
-    openGraph: { title, description: summary, type: "article", publishedTime: publishedAt, images: image ? [image] : undefined },
-    twitter: { card: "summary_large_image", title, description: summary, images: image ? [image] : undefined },
+    alternates: alternates(`/blog/${slug}`),
+    openGraph: { title, description: summary, type: "article", publishedTime: publishedAt, authors: [portfolioData.personal.name] },
+    twitter: { card: "summary_large_image", title, description: summary },
   };
 }
 
@@ -39,6 +43,18 @@ export default async function BlogPost({ params }: Props) {
 
   return (
     <article className="page narrow">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={jsonLd({
+          "@type": "BlogPosting",
+          headline: title,
+          description: summary,
+          datePublished: publishedAt,
+          keywords: tags?.join(", "),
+          url: `${siteUrl}/blog/${slug}`,
+          author: { "@type": "Person", name: portfolioData.personal.name, url: siteUrl },
+        })}
+      />
       <header className="article-head">
         <p className="crumbs"><Link href="/blog">Writing</Link> / Essay</p>
         <h1>{title}</h1>

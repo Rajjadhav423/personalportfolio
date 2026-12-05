@@ -4,10 +4,12 @@ import type { Metadata } from "next";
 import { getPapers, getShelf, hasResearch, statusLabel } from "@/lib/research";
 import type { ShelfStatus } from "@/content/papershelf";
 import { portfolioData } from "@/data/portfolio";
+import { alternates } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Research",
   description: "Papers I've written and papers I'm reading, with short takeaways.",
+  alternates: alternates("/research"),
 };
 
 const shelfGroups: { status: ShelfStatus; title: string }[] = [

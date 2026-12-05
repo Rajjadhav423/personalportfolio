@@ -1,10 +1,14 @@
 import Link from "next/link";
+import type { Metadata } from "next";
 import { portfolioData } from "@/data/portfolio";
 import { getBlogPosts, formatDate } from "@/lib/blog";
 import { getAllSeries, getSeriesChapterCount } from "@/lib/docs";
 import { getPapers, getShelf, hasResearch, statusLabel } from "@/lib/research";
 import { getNotes } from "@/lib/notes";
 import { ContactForm } from "@/components/ContactForm";
+import { alternates, jsonLd, siteUrl } from "@/lib/site";
+
+export const metadata: Metadata = { alternates: alternates("/") };
 
 const { personal, experiences, projects, skills, education } = portfolioData;
 
@@ -43,6 +47,22 @@ export default function Home() {
 
   return (
     <div className="page">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={jsonLd({
+          "@type": "Person",
+          name: personal.name,
+          url: siteUrl,
+          email: `mailto:${personal.email}`,
+          jobTitle: "Software Engineer",
+          description: personal.description,
+          worksFor: { "@type": "Organization", name: experiences[0].company },
+          alumniOf: { "@type": "CollegeOrUniversity", name: education.university },
+          address: { "@type": "PostalAddress", addressLocality: "Pune", addressRegion: "Maharashtra", addressCountry: "IN" },
+          knowsAbout: ["Java", "Spring Boot", "Apache Kafka", "PostgreSQL", "Microservices", "Docker"],
+          sameAs: [personal.github, personal.linkedin, personal.medium],
+        })}
+      />
       <header className="hero">
         <p className="label">{personal.location}</p>
         <h1 className="display">

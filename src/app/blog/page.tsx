@@ -1,11 +1,13 @@
 import Link from "next/link";
 import type { Metadata } from "next";
 import { getBlogPosts, formatDate } from "@/lib/blog";
+import { alternates } from "@/lib/site";
 import { getAllSeries, getSeriesChapterCount } from "@/lib/docs";
 
 export const metadata: Metadata = {
   title: "Writing",
   description: "Long-form series on Java and DevOps, and essays from building software.",
+  alternates: alternates("/blog"),
 };
 
 export default function BlogIndex() {

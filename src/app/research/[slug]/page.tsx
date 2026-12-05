@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { getPaper, getPapers, statusLabel } from "@/lib/research";
 import { formatDate } from "@/lib/blog";
+import { alternates } from "@/lib/site";
 import { Mdx } from "@/components/Mdx";
 
 type Props = { params: Promise<{ slug: string }> };
@@ -20,6 +21,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return {
     title,
     description: abstract,
+    alternates: alternates(`/research/${result.paper.slug}`),
     // Google Scholar indexing tags.
     other: {
       citation_title: title,
