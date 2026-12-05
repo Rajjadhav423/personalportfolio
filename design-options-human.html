@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hand-Made Portfolio Options</title>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Caveat:wght@500&family=Public+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: "IBM Plex Sans", sans-serif; background: #ecebe7; color: #222; }
+  a { color: inherit; }
+
+  /* ---------- page chrome ---------- */
+  .picker { position: sticky; top: 0; z-index: 50; background: #222; color: #eee; padding: 12px 16px; display: flex; gap: 8px; flex-wrap: wrap; align-items: center; font-size: 13px; }
+  .picker b { margin-right: 6px; }
+  .picker button { font: inherit; padding: 7px 13px; border: 1px solid #555; background: none; color: #ccc; cursor: pointer; border-radius: 3px; }
+  .picker button.on { background: #eee; color: #222; border-color: #eee; }
+  .shell { max-width: 1080px; margin: 0 auto; padding: 24px 16px 56px; }
+  .note { font-size: 14px; line-height: 1.6; color: #555; margin-bottom: 14px; max-width: 760px; }
+  .note b { color: #222; }
+  .frame { border: 1px solid #cfcdc6; box-shadow: 0 2px 0 #cfcdc6; overflow: hidden; }
+  .design { display: none; } .design.on { display: block; }
+
+  /* ---------- checklist ---------- */
+  .rules { display: none; background: #fbfaf7; padding: 40px; }
+  .rules.on { display: block; }
+  .rules h2 { font-family: Newsreader, serif; font-weight: 500; font-size: 30px; }
+  .rules > p { margin-top: 8px; color: #666; max-width: 620px; line-height: 1.6; }
+  .rules table { width: 100%; border-collapse: collapse; margin-top: 24px; font-size: 14.5px; }
+  .rules th { text-align: left; font-weight: 600; padding: 10px 12px; border-bottom: 2px solid #222; }
+  .rules td { padding: 12px; border-bottom: 1px solid #e2e0da; vertical-align: top; line-height: 1.5; }
+  .rules td:first-child { color: #a33; width: 44%; }
+  .rules td:last-child { color: #2d5a3d; }
+
+  /* ================= J: Notebook ================= */
+  .J { background: #fbfaf5; color: #1d1d1b; font-size: 15px; line-height: 1.65; padding: 56px 0 72px;
+       background-image: linear-gradient(#e9e6dc 1px, transparent 1px); background-size: 100% 28px; }
+  .J .page { max-width: 880px; margin: 0 auto; padding: 0 28px; display: grid; grid-template-columns: 1fr 210px; gap: 48px; }
+  .J header { grid-column: 1 / -1; display: flex; justify-content: space-between; align-items: baseline; font-family: "IBM Plex Mono", monospace; font-size: 12.5px; color: #77746b; }
+  .J h1 { font-family: Newsreader, serif; font-weight: 400; font-size: 45.8px; line-height: 1.1; letter-spacing: -.01em; margin-top: 8px; }
+  .J mark { background: linear-gradient(transparent 55%, #fde68a 55%, #fde68a 92%, transparent 92%); color: inherit; padding: 0 2px; }
+  .J .intro { margin-top: 20px; font-size: 18.75px; line-height: 1.55; max-width: 34em; }
+  .J h2 { font-family: "IBM Plex Mono", monospace; font-size: 12.5px; font-weight: 500; text-transform: uppercase; letter-spacing: .06em; color: #77746b; margin: 44px 0 10px; }
+  .J .log div { display: grid; grid-template-columns: 92px 1fr; gap: 12px; padding: 7px 0; }
+  .J .log time { font-family: "IBM Plex Mono", monospace; font-size: 12.5px; color: #77746b; padding-top: 2px; }
+  .J .log a { text-decoration-color: #c8c3b4; text-underline-offset: 3px; }
+  .J aside { padding-top: 96px; font-size: 13.5px; color: #55524a; }
+  .J .photo { width: 100%; aspect-ratio: 4/5; background: #d8d3c4; display: grid; place-items: center; font-family: "IBM Plex Mono", monospace; font-size: 11px; color: #77746b; transform: rotate(-1.5deg); box-shadow: 0 1px 0 #bbb; border: 6px solid #fff; }
+  .J .hand { font-family: Caveat, cursive; font-size: 22px; color: #2f5d8a; line-height: 1.2; margin-top: 12px; transform: rotate(-2deg); }
+  .J .side { border-left: 2px solid #e0dccf; padding-left: 12px; margin-top: 28px; }
+
+  /* ================= K: README ================= */
+  .K { background: #fff; color: #1f2328; font-size: 15px; line-height: 1.6; }
+  .K .page { max-width: 760px; margin: 0 auto; padding: 48px 28px 64px; }
+  .K .crumb { font-family: "IBM Plex Mono", monospace; font-size: 13px; color: #59636e; padding-bottom: 14px; border-bottom: 1px solid #d1d9e0; }
+  .K .crumb b { color: #0b6e4f; font-weight: 500; }
+  .K h1 { font-size: 29.3px; font-weight: 600; margin-top: 28px; letter-spacing: -.01em; }
+  .K .lede { margin-top: 10px; color: #3b434b; font-size: 16px; }
+  .K .links { margin-top: 14px; font-family: "IBM Plex Mono", monospace; font-size: 13px; }
+  .K .links a { color: #0b6e4f; margin-right: 16px; }
+  .K h2 { font-size: 18.75px; font-weight: 600; margin: 36px 0 10px; padding-bottom: 6px; border-bottom: 1px solid #d1d9e0; }
+  .K table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  .K th, .K td { text-align: left; padding: 8px 10px; border: 1px solid #d1d9e0; vertical-align: top; }
+  .K th { background: #f6f8fa; font-weight: 600; }
+  .K code { font-family: "IBM Plex Mono", monospace; font-size: 12.5px; background: #f0f2f4; padding: 1px 5px; border-radius: 3px; }
+  .K ul { padding-left: 20px; } .K li { margin: 4px 0; }
+  .K .quote { border-left: 3px solid #0b6e4f; padding: 2px 14px; color: #3b434b; margin-top: 14px; }
+
+  /* ================= L: Field green ================= */
+  .L { background: #1e3328; color: #e9e4d4; font-family: Newsreader, serif; }
+  .L .page { max-width: 980px; margin: 0 auto; padding: 56px 32px 72px; }
+  .L nav { display: flex; justify-content: space-between; font-family: "Public Sans", sans-serif; font-size: 13px; color: #a9b8a6; }
+  .L nav span:first-child { color: #e9e4d4; font-weight: 600; }
+  .L .hero { display: grid; grid-template-columns: 1.6fr 1fr; gap: 40px; margin-top: 72px; align-items: end; }
+  .L h1 { font-size: 57.2px; font-weight: 400; line-height: 1.02; letter-spacing: -.02em; }
+  .L h1 i { color: #e8b04a; }
+  .L svg.u { display: block; margin-top: -4px; }
+  .L .meta { font-family: "Public Sans", sans-serif; font-size: 14px; line-height: 1.7; color: #c9cfbf; }
+  .L .stamp { display: inline-block; margin-top: 14px; border: 1.5px solid #e8b04a; color: #e8b04a; padding: 4px 10px; font-size: 11.5px; letter-spacing: .14em; text-transform: uppercase; transform: rotate(-3deg); font-weight: 600; }
+  .L .work { margin-top: 72px; border-top: 1px solid #3e5a4b; }
+  .L .w { display: grid; grid-template-columns: 50px 1fr 1fr 110px; gap: 20px; padding: 22px 0; border-bottom: 1px solid #3e5a4b; align-items: baseline; }
+  .L .w .n { font-family: "Public Sans", sans-serif; font-size: 12px; color: #7f9584; }
+  .L .w h3 { font-size: 23.4px; font-weight: 400; }
+  .L .w p { font-family: "Public Sans", sans-serif; font-size: 14px; color: #b9c2b4; line-height: 1.55; }
+  .L .w span { font-family: "Public Sans", sans-serif; font-size: 12px; color: #7f9584; text-align: right; }
+  .L .w:hover h3 { color: #e8b04a; }
+
+  @media (max-width: 760px) {
+    .J .page, .L .hero { grid-template-columns: 1fr; }
+    .J aside { padding-top: 0; max-width: 220px; }
+    .J h1 { font-size: 36px; } .L h1 { font-size: 40px; }
+    .L .w { grid-template-columns: 34px 1fr; } .L .w p, .L .w span { grid-column: 2; text-align: left; }
+    .rules { padding: 24px 16px; } .K table { font-size: 13px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="picker">
+  <b>Options:</b>
+  <button data-d="rules" class="on">Read first: what makes UI look AI-made</button>
+  <button data-d="J">J · Notebook</button>
+  <button data-d="K">K · README</button>
+  <button data-d="L">L · Field green</button>
+</div>
+
+<div class="shell">
+  <p class="note" id="note"></p>
+  <div class="frame">
+
+<!-- ===================== CHECKLIST ===================== -->
+<section class="design rules on" data-note="<b>Checklist.</b> These are the patterns repeated across design articles about AI-generated sites. Designs J, K and L follow the right-hand column.">
+  <h2>Why a page looks AI-generated, and what to do instead</h2>
+  <p>AI tools fall back to the most common patterns they've seen. Nothing here is wrong on its own; together they read as "default".</p>
+  <table>
+    <tr><th>Looks AI-made</th><th>Looks hand-made</th></tr>
+    <tr><td>Purple/cyan/pink gradients, gradient text</td><td>One flat, slightly unusual colour (ink green, ochre, rust) used sparingly</td></tr>
+    <tr><td>Glassmorphism, glowing borders, blurred colour blobs</td><td>Flat surfaces, thin rules, paper/texture, real shadows only where things overlap</td></tr>
+    <tr><td>Bento grids and three identical feature cards with icons</td><td>Lists, tables, timelines: layouts shaped by your actual content</td></tr>
+    <tr><td>Inter everywhere, Tailwind's default text sizes (14/16/18/24/30/36/48)</td><td>A deliberate font pairing and your own size scale (e.g. ×1.25: 15 → 18.75 → 23.4 → 29.3)</td></tr>
+    <tr><td>Rounded-2xl everything, pills, "Open to work" badge with a green dot</td><td>One radius (or none) and plain text for status</td></tr>
+    <tr><td>Vague copy: "I build scalable, fast, clean solutions"</td><td>Specific sentences: what you built, for whom, what changed, with real numbers</td></tr>
+    <tr><td>Everything fades and slides in on scroll</td><td>Content is visible immediately; motion only on hover or click</td></tr>
+    <tr><td>Centered hero, two buttons, symmetric everything</td><td>Asymmetry, margin notes, a photo of you, small personal details</td></tr>
+    <tr><td>Emoji as icons, ✨ sparkles</td><td>No icons, or one consistent icon set</td></tr>
+  </table>
+</section>
+
+<!-- ===================== J ===================== -->
+<section class="design J" data-note="<b>J · Notebook.</b> Faint ruled paper, a serif headline, highlighter marks, a dated work log, a tilted photo and a handwritten margin note. It feels like a person's notebook rather than a template. Swap the grey box for a real photo of you.">
+  <div class="page">
+    <header><span>rajesh / notebook</span><span>last updated Dec 2026</span></header>
+    <main>
+      <h1>Rajesh writes Java services and the occasional <mark>very long blog series</mark>.</h1>
+      <p class="intro">Software engineer at Koshine Tech Labs, a year in. Most days I'm on Spring Boot APIs and the deploy pipeline. Some evenings I explain what I learned, slowly, so future me understands it.</p>
+      <h2>Work log</h2>
+      <div class="log">
+        <div><time>2025 — now</time><span><b>Koshine Tech Labs</b>: software engineer. Backend APIs, CI/CD, and the reporting service nobody else wanted to touch.</span></div>
+        <div><time>2024</time><span><b>Previous company</b>: intern. Internal dashboard, my first production bug, my first postmortem.</span></div>
+      </div>
+      <h2>Things I've made</h2>
+      <div class="log">
+        <div><time>Project</time><span><a href="#">Project One</a>: one honest sentence about what it does and why.</span></div>
+        <div><time>Project</time><span><a href="#">Project Two</a>: one honest sentence about what it does and why.</span></div>
+      </div>
+      <h2>Writing</h2>
+      <div class="log">
+        <div><time>Series</time><span><a href="#">Java Architecture</a>: modules, chapters and diagrams.</span></div>
+        <div><time>Ongoing</time><span><a href="#">DevOps, from zero</a></span></div>
+      </div>
+    </main>
+    <aside>
+      <div class="photo">your photo here</div>
+      <div class="hand">currently: learning Kubernetes the hard way →</div>
+      <div class="side">Elsewhere: <a href="#">GitHub</a>, <a href="#">LinkedIn</a>, <a href="#">email</a>.<br><br>Resume as a <a href="#">PDF</a>.</div>
+    </aside>
+  </div>
+</section>
+
+<!-- ===================== K ===================== -->
+<section class="design K" data-note="<b>K · README.</b> The whole portfolio is laid out like a well-written GitHub README: breadcrumb, plain headings, tables and a quote. Very engineer, almost no styling, loads instantly. The personality comes entirely from the writing.">
+  <div class="page">
+    <div class="crumb">rajesh / <b>README.md</b></div>
+    <h1>Rajesh</h1>
+    <p class="lede">Software engineer, one year in. I work on backend services in Java and Spring Boot, and enough React to ship the UI myself.</p>
+    <div class="links"><a href="#">github</a><a href="#">linkedin</a><a href="#">resume.pdf</a><a href="#">email</a></div>
+
+    <h2>Experience</h2>
+    <table>
+      <tr><th>When</th><th>Where</th><th>What I actually did</th></tr>
+      <tr><td>2025 – now</td><td>Koshine Tech Labs</td><td>Built REST APIs, moved deploys to <code>GitHub Actions</code> + <code>Docker</code>, rewrote the reporting job.</td></tr>
+      <tr><td>2024</td><td>Previous company</td><td>Intern. Internal dashboard used by three teams.</td></tr>
+    </table>
+
+    <h2>Projects</h2>
+    <ul>
+      <li><a href="#">Project One</a>: what it does, in one line. <code>spring-boot</code> <code>redis</code></li>
+      <li><a href="#">Project Two</a>: what it does, in one line. <code>next.js</code> <code>postgres</code></li>
+    </ul>
+
+    <h2>Writing</h2>
+    <ul>
+      <li><a href="#">Java Architecture</a>: multi-module series</li>
+      <li><a href="#">DevOps from zero</a>: in progress</li>
+    </ul>
+    <p class="quote">If a design needs a diagram to explain, I draw the diagram first.</p>
+  </div>
+</section>
+
+<!-- ===================== L ===================== -->
+<section class="design L" data-note="<b>L · Field green.</b> A deep green background with cream text, a warm ochre accent, a hand-drawn underline and a rubber-stamp status. It's colourful and confident but doesn't use any of the usual AI colours, and the asymmetric hero plus numbered work list gives it a designed-by-a-person feel.">
+  <div class="page">
+    <nav><span>Rajesh</span><span>Work · Writing · About · Resume</span></nav>
+    <div class="hero">
+      <div>
+        <h1>Backend engineer who<br>likes things <i>boring</i><br>and reliable.</h1>
+        <svg class="u" width="260" height="14" viewBox="0 0 260 14"><path d="M2 9 C 60 2, 120 13, 180 6 S 250 4, 258 8" fill="none" stroke="#e8b04a" stroke-width="2.5" stroke-linecap="round"/></svg>
+      </div>
+      <div class="meta">
+        One year at Koshine Tech Labs, building Spring Boot services and the pipelines that deploy them. I write about Java architecture and DevOps when something finally clicks.
+        <br><span class="stamp">Available · 2026</span>
+      </div>
+    </div>
+    <div class="work">
+      <div class="w"><span class="n">01</span><h3>Koshine Tech Labs</h3><p>Software engineer. APIs, CI/CD, reporting service rewrite.</p><span>2025 — now</span></div>
+      <div class="w"><span class="n">02</span><h3>Project One</h3><p>One sentence about what it does and what changed.</p><span>Spring · Redis</span></div>
+      <div class="w"><span class="n">03</span><h3>Project Two</h3><p>One sentence about what it does and what changed.</p><span>Next.js</span></div>
+      <div class="w"><span class="n">04</span><h3>Java Architecture series</h3><p>Long-form writing, with diagrams.</p><span>Writing</span></div>
+    </div>
+  </div>
+</section>
+
+  </div>
+</div>
+
+<script>
+  const note = document.getElementById('note');
+  function show(id) {
+    document.querySelectorAll('.design').forEach(s => s.classList.toggle('on', s.classList.contains(id)));
+    document.querySelectorAll('.picker button').forEach(b => b.classList.toggle('on', b.dataset.d === id));
+    note.innerHTML = document.querySelector('.design.' + id).dataset.note;
+  }
+  document.querySelectorAll('.picker button').forEach(b => b.onclick = () => show(b.dataset.d));
+  show('rules');
+</script>
+<style>
+  .devices { display: flex; gap: 32px; justify-content: center; align-items: flex-end; flex-wrap: wrap; margin: 8px auto 40px; padding: 0 16px; }
+  .dev-label { font: 12px "IBM Plex Mono", ui-monospace, monospace; color: #666; text-align: center; margin-top: 10px; }
+  .devices iframe { border: 0; display: block; transform-origin: 0 0; }
+  .laptop .scr { width: 792px; height: 512px; border: 12px solid #1c1c1e; border-bottom-width: 20px; border-radius: 14px 14px 0 0; overflow: hidden; background: #fff; }
+  .laptop iframe { width: 1280px; height: 800px; transform: scale(.6); }
+  .laptop .base { width: 900px; margin-left: -54px; height: 14px; background: linear-gradient(#d4d4d8, #9ca3af); border-radius: 0 0 14px 14px; }
+  .phone .scr { width: 254px; height: 530px; border: 10px solid #1c1c1e; border-radius: 34px; overflow: hidden; background: #fff; }
+  .phone iframe { width: 390px; height: 844px; transform: scale(.6); }
+  @media (max-width: 960px) { .laptop { zoom: .42; } }
+  html:not(.embed) .frame { display: none; }
+  html.embed .picker, html.embed #note, html.embed .devices { display: none !important; }
+  html.embed .frame { max-width: none; margin: 0; border: 0; box-shadow: none; border-radius: 0; }
+  html.embed .shell { padding: 0; max-width: none; }
+</style>
+<div class="devices">
+  <div class="laptop"><div class="scr"><iframe id="fl" title="Laptop preview"></iframe></div><div class="base"></div><div class="dev-label">Laptop · 1280px</div></div>
+  <div class="phone"><div class="scr"><iframe id="fm" title="Mobile preview"></iframe></div><div class="dev-label">Mobile · 390px</div></div>
+</div>
+<script>
+  (function () {
+    const embedId = new URLSearchParams(location.search).get('embed');
+    if (embedId) { document.documentElement.classList.add('embed'); show(embedId); return; }
+    document.getElementById('note').after(document.querySelector('.devices'));
+    const page = location.pathname.split('/').pop();
+    const base = show;
+    show = function (id) {
+      base(id);
+      document.getElementById('fl').src = page + '?embed=' + id;
+      document.getElementById('fm').src = page + '?embed=' + id;
+    };
+    show(document.querySelector('.picker button.on').dataset.d);
+  })();
+</script>
+</body>
+</html>

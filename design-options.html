@@ -1,0 +1,444 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Portfolio Design Options</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Instrument+Serif:ital@0;1&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: Inter, system-ui, sans-serif; background: #f4f4f5; color: #18181b; }
+  a { color: inherit; text-decoration: none; }
+
+  /* ---------- picker chrome ---------- */
+  .picker { position: sticky; top: 0; z-index: 50; background: #18181b; color: #fafafa; padding: 12px 16px; display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+  .picker strong { margin-right: 8px; font-size: 14px; }
+  .picker button { font: inherit; font-size: 13px; padding: 7px 14px; border-radius: 999px; border: 1px solid #3f3f46; background: transparent; color: #d4d4d8; cursor: pointer; }
+  .picker button.on { background: #fafafa; color: #18181b; border-color: #fafafa; }
+  .note { max-width: 1100px; margin: 20px auto 0; padding: 0 16px; font-size: 14px; color: #52525b; line-height: 1.6; }
+  .note b { color: #18181b; }
+  .frame { max-width: 1100px; margin: 16px auto 48px; border-radius: 14px; overflow: hidden; box-shadow: 0 10px 40px rgba(0,0,0,.12); border: 1px solid #e4e4e7; }
+  .design { display: none; }
+  .design.on { display: block; }
+  .wrap { max-width: 960px; margin: 0 auto; padding: 0 24px; }
+
+  /* ================= A: Minimal text-first ================= */
+  .A { background: #fafaf9; color: #1c1917; padding: 72px 0; }
+  .A .wrap { max-width: 640px; }
+  .A nav { display: flex; justify-content: space-between; font-size: 14px; color: #78716c; margin-bottom: 72px; }
+  .A nav span { color: #1c1917; font-weight: 600; }
+  .A h1 { font-size: 28px; font-weight: 600; letter-spacing: -.02em; }
+  .A .lead { margin-top: 12px; font-size: 17px; line-height: 1.7; color: #57534e; }
+  .A .lead a { color: #1c1917; border-bottom: 1px solid #d6d3d1; }
+  .A h2 { font-size: 13px; text-transform: uppercase; letter-spacing: .08em; color: #a8a29e; margin: 56px 0 18px; font-weight: 500; }
+  .A .row { display: flex; justify-content: space-between; gap: 16px; padding: 14px 0; border-top: 1px solid #e7e5e4; }
+  .A .row b { font-weight: 500; }
+  .A .row small { color: #78716c; font-size: 14px; display: block; margin-top: 3px; }
+  .A .row time { color: #a8a29e; font-size: 14px; white-space: nowrap; }
+  .A .accent { color: #ea580c; }
+
+  /* ================= B: Split sticky sidebar ================= */
+  .B { background: #0b1120; color: #94a3b8; }
+  .B .grid { display: grid; grid-template-columns: 1fr 1.3fr; gap: 56px; max-width: 1000px; margin: 0 auto; padding: 72px 32px; }
+  .B aside { position: sticky; top: 80px; align-self: start; }
+  .B h1 { color: #e2e8f0; font-size: 40px; font-weight: 700; letter-spacing: -.02em; }
+  .B .role { color: #e2e8f0; font-size: 18px; margin-top: 8px; }
+  .B .tag { margin-top: 14px; line-height: 1.6; max-width: 300px; }
+  .B .nav { margin-top: 48px; display: grid; gap: 14px; font-size: 12px; letter-spacing: .1em; text-transform: uppercase; font-weight: 600; }
+  .B .nav a { display: flex; align-items: center; gap: 12px; }
+  .B .nav a::before { content: ""; width: 32px; height: 1px; background: #475569; }
+  .B .nav a.on { color: #e2e8f0; } .B .nav a.on::before { width: 64px; background: #e2e8f0; }
+  .B p.about { line-height: 1.75; margin-bottom: 48px; } .B p.about b { color: #e2e8f0; font-weight: 500; }
+  .B .job { display: grid; grid-template-columns: 110px 1fr; gap: 16px; padding: 16px; border-radius: 8px; margin: 0 -16px 8px; transition: background .2s; }
+  .B .job:hover { background: rgba(30,41,59,.5); }
+  .B .job time { font-size: 12px; text-transform: uppercase; letter-spacing: .05em; padding-top: 3px; }
+  .B .job h3 { color: #e2e8f0; font-size: 16px; font-weight: 500; }
+  .B .job p { font-size: 14px; line-height: 1.6; margin-top: 8px; }
+  .B .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+  .B .chips span { background: rgba(45,212,191,.1); color: #5eead4; font-size: 12px; padding: 4px 12px; border-radius: 999px; }
+
+  /* ================= C: Bento grid ================= */
+  .C { background: #09090b; color: #a1a1aa; padding: 56px 0; }
+  .C .bento { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+  .C .cell { background: #18181b; border: 1px solid #27272a; border-radius: 18px; padding: 22px; }
+  .C .hero { grid-column: span 2; grid-row: span 2; display: flex; flex-direction: column; justify-content: space-between; min-height: 300px; }
+  .C .hero h1 { color: #fafafa; font-size: 34px; font-weight: 600; letter-spacing: -.03em; line-height: 1.15; }
+  .C .hero h1 em { font-style: normal; color: #a78bfa; }
+  .C .status { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; background: #052e16; color: #4ade80; padding: 6px 12px; border-radius: 999px; width: fit-content; }
+  .C .status::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: #4ade80; }
+  .C .label { font-size: 12px; text-transform: uppercase; letter-spacing: .08em; color: #71717a; }
+  .C .big { color: #fafafa; font-size: 40px; font-weight: 600; margin-top: 8px; }
+  .C .wide { grid-column: span 2; }
+  .C .stack { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+  .C .stack span { border: 1px solid #3f3f46; font-size: 12px; padding: 4px 10px; border-radius: 8px; color: #d4d4d8; }
+  .C .proj h3 { color: #fafafa; font-size: 17px; margin: 10px 0 6px; font-weight: 600; }
+  .C .proj p { font-size: 14px; line-height: 1.5; }
+  .C .shot { height: 90px; border-radius: 10px; background: linear-gradient(135deg, #312e81, #4c1d95 60%, #18181b); }
+
+  /* ================= D: Case-study / impact ================= */
+  .D { background: #ffffff; color: #0f172a; }
+  .D header { border-bottom: 1px solid #e2e8f0; }
+  .D header .wrap { display: flex; justify-content: space-between; align-items: center; height: 64px; font-size: 14px; }
+  .D header .links { display: flex; gap: 24px; color: #64748b; }
+  .D .btn { background: #0f172a; color: #fff; padding: 9px 16px; border-radius: 8px; font-size: 14px; font-weight: 500; }
+  .D .btn.ghost { background: transparent; color: #0f172a; border: 1px solid #cbd5e1; }
+  .D .heroD { padding: 80px 0 56px; }
+  .D .kicker { font-family: "JetBrains Mono", monospace; font-size: 13px; color: #2563eb; }
+  .D h1 { font-family: Fraunces, serif; font-size: 52px; font-weight: 600; letter-spacing: -.02em; line-height: 1.08; margin-top: 14px; max-width: 720px; }
+  .D .sub { font-size: 18px; color: #475569; line-height: 1.6; margin-top: 18px; max-width: 600px; }
+  .D .ctas { display: flex; gap: 10px; margin-top: 28px; }
+  .D .metrics { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid #e2e8f0; border-bottom: 1px solid #e2e8f0; }
+  .D .metrics div { padding: 24px; border-right: 1px solid #e2e8f0; }
+  .D .metrics div:last-child { border-right: 0; }
+  .D .metrics b { font-family: Fraunces, serif; font-size: 34px; font-weight: 600; display: block; }
+  .D .metrics span { font-size: 13px; color: #64748b; }
+  .D .cases { padding: 56px 0 72px; }
+  .D .cases h2 { font-family: Fraunces, serif; font-size: 28px; font-weight: 600; margin-bottom: 20px; }
+  .D .case { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; padding: 28px 0; border-top: 1px solid #e2e8f0; }
+  .D .case h3 { font-size: 20px; font-weight: 600; }
+  .D .case .meta { font-family: "JetBrains Mono", monospace; font-size: 12px; color: #64748b; margin-top: 6px; }
+  .D .case dl { display: grid; grid-template-columns: 90px 1fr; gap: 8px 12px; font-size: 14px; line-height: 1.55; }
+  .D .case dt { color: #64748b; font-weight: 500; }
+  .D .case dd b { color: #16a34a; }
+
+  /* ================= E: Aurora glass ================= */
+  .E { position: relative; overflow: hidden; background: #0a0a1a; color: #c7c9e0; padding: 80px 0 72px; }
+  .E .blob { position: absolute; border-radius: 50%; filter: blur(80px); opacity: .55; }
+  .E .b1 { width: 420px; height: 420px; background: #7c3aed; top: -120px; left: -80px; }
+  .E .b2 { width: 380px; height: 380px; background: #06b6d4; top: 60px; right: -100px; }
+  .E .b3 { width: 320px; height: 320px; background: #db2777; bottom: -140px; left: 35%; opacity: .35; }
+  .E .wrap { position: relative; text-align: center; }
+  .E .pill { display: inline-block; font-size: 13px; padding: 6px 14px; border-radius: 999px; background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.15); backdrop-filter: blur(10px); }
+  .E h1 { font-size: 58px; font-weight: 700; letter-spacing: -.04em; line-height: 1.05; color: #fff; margin-top: 22px; }
+  .E h1 span { background: linear-gradient(90deg, #a78bfa, #22d3ee, #f472b6); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .E .sub { max-width: 540px; margin: 18px auto 0; font-size: 17px; line-height: 1.6; }
+  .E .ctas { display: flex; gap: 12px; justify-content: center; margin-top: 30px; }
+  .E .ctas a { padding: 12px 22px; border-radius: 12px; font-size: 14px; font-weight: 600; }
+  .E .ctas .p { background: #fff; color: #0a0a1a; }
+  .E .ctas .g { background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.18); color: #fff; }
+  .E .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 64px; text-align: left; }
+  .E .card { background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.1); border-radius: 20px; padding: 22px; backdrop-filter: blur(16px); }
+  .E .card h3 { color: #fff; font-size: 16px; margin: 12px 0 6px; }
+  .E .card p { font-size: 14px; line-height: 1.55; }
+  .E .ico { width: 38px; height: 38px; border-radius: 10px; background: linear-gradient(135deg, #7c3aed, #06b6d4); }
+
+  /* ================= F: Editorial magazine ================= */
+  .F { background: #f5f0e8; color: #2b2622; padding: 64px 0 72px; }
+  .F .mast { display: flex; justify-content: space-between; font-size: 12px; letter-spacing: .14em; text-transform: uppercase; border-bottom: 1px solid #2b2622; padding-bottom: 12px; }
+  .F h1 { font-family: "Instrument Serif", serif; font-weight: 400; font-size: 96px; line-height: .95; letter-spacing: -.02em; margin: 44px 0 0; }
+  .F h1 i { color: #b4532a; }
+  .F .intro { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; margin-top: 36px; font-size: 16px; line-height: 1.7; }
+  .F .intro p:first-child::first-letter { font-family: "Instrument Serif", serif; font-size: 64px; float: left; line-height: .8; margin: 6px 8px 0 0; color: #b4532a; }
+  .F .sec { display: grid; grid-template-columns: 80px 1fr; gap: 24px; border-top: 1px solid #d6cbb8; margin-top: 48px; padding-top: 24px; }
+  .F .num { font-family: "Instrument Serif", serif; font-size: 44px; color: #b4532a; line-height: 1; }
+  .F .sec h2 { font-family: "Instrument Serif", serif; font-weight: 400; font-size: 34px; }
+  .F .item { display: flex; justify-content: space-between; gap: 16px; padding: 14px 0; border-bottom: 1px dashed #d6cbb8; font-size: 15px; }
+  .F .item em { font-family: "Instrument Serif", serif; font-size: 20px; font-style: italic; }
+  .F .item span { color: #7a6f63; }
+
+  /* ================= G: Code editor ================= */
+  .G { background: #1e1e2e; color: #cdd6f4; font-family: "JetBrains Mono", monospace; font-size: 14px; }
+  .G .bar { display: flex; align-items: center; gap: 8px; background: #181825; padding: 10px 14px; }
+  .G .dot { width: 12px; height: 12px; border-radius: 50%; }
+  .G .tabs { display: flex; background: #181825; border-bottom: 1px solid #313244; }
+  .G .tabs span { padding: 10px 18px; color: #7f849c; border-right: 1px solid #313244; }
+  .G .tabs span.on { background: #1e1e2e; color: #cdd6f4; border-top: 2px solid #cba6f7; }
+  .G .body { display: grid; grid-template-columns: 200px 1fr; min-height: 460px; }
+  .G .tree { background: #181825; padding: 16px; color: #a6adc8; line-height: 2; border-right: 1px solid #313244; }
+  .G .tree b { color: #cba6f7; font-weight: 500; }
+  .G pre { padding: 24px; line-height: 1.85; white-space: pre-wrap; font-family: inherit; }
+  .G .ln { color: #45475a; display: inline-block; width: 28px; user-select: none; }
+  .G .k { color: #cba6f7; } .G .s { color: #a6e3a1; } .G .f { color: #89b4fa; } .G .c { color: #6c7086; font-style: italic; } .G .n { color: #fab387; } .G .p { color: #f38ba8; }
+  .G .status { display: flex; justify-content: space-between; background: #cba6f7; color: #1e1e2e; padding: 4px 14px; font-size: 12px; }
+  .G .cursor { display: inline-block; width: 8px; height: 17px; background: #cdd6f4; vertical-align: middle; animation: blink 1s steps(1) infinite; }
+  @keyframes blink { 50% { opacity: 0; } }
+
+  /* ================= H: Swiss grid ================= */
+  .H { background: #fff; color: #111; font-family: "Space Grotesk", sans-serif; }
+  .H .top { display: grid; grid-template-columns: repeat(4, 1fr); border-bottom: 1px solid #111; font-size: 13px; }
+  .H .top div { padding: 14px 20px; border-right: 1px solid #111; }
+  .H .top div:last-child { border-right: 0; background: #e8341c; color: #fff; }
+  .H .huge { font-size: 132px; font-weight: 700; letter-spacing: -.06em; line-height: .85; padding: 36px 20px 24px; border-bottom: 1px solid #111; }
+  .H .huge span { color: #e8341c; }
+  .H .cols { display: grid; grid-template-columns: 2fr 1fr 1fr; }
+  .H .cols > div { padding: 24px 20px; border-right: 1px solid #111; min-height: 220px; }
+  .H .cols > div:last-child { border-right: 0; }
+  .H .cols h4 { font-size: 12px; text-transform: uppercase; letter-spacing: .1em; margin-bottom: 14px; }
+  .H .cols p { font-size: 20px; line-height: 1.35; font-weight: 500; }
+  .H .cols li { list-style: none; padding: 7px 0; border-bottom: 1px solid #ddd; font-size: 15px; display: flex; justify-content: space-between; }
+  .H .cols li::after { content: "→"; color: #e8341c; }
+
+  /* ================= I: Glow cards (dark, product-style) ================= */
+  .I { background: #050505; color: #8a8f98; padding: 80px 0; background-image: radial-gradient(ellipse 60% 40% at 50% 0%, rgba(120,119,198,.25), transparent); }
+  .I .eyebrow { text-align: center; font-size: 13px; color: #b4b8ff; }
+  .I h1 { text-align: center; font-size: 54px; font-weight: 600; letter-spacing: -.035em; line-height: 1.08; margin-top: 14px; background: linear-gradient(180deg, #fff 30%, rgba(255,255,255,.45)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .I .sub { text-align: center; max-width: 520px; margin: 18px auto 0; font-size: 17px; line-height: 1.6; }
+  .I .grid { display: grid; grid-template-columns: 1.4fr 1fr; gap: 14px; margin-top: 56px; }
+  .I .card { position: relative; border-radius: 18px; padding: 1px; background: linear-gradient(140deg, rgba(180,184,255,.5), rgba(255,255,255,.04) 40%, rgba(255,255,255,.04) 70%, rgba(34,211,238,.35)); }
+  .I .inner { background: #0c0c0f; border-radius: 17px; padding: 24px; height: 100%; }
+  .I .inner h3 { color: #f4f4f5; font-size: 18px; font-weight: 600; }
+  .I .inner p { font-size: 14px; line-height: 1.6; margin-top: 8px; }
+  .I .tl { margin-top: 18px; border-left: 1px solid #27272a; padding-left: 18px; }
+  .I .tl div { position: relative; padding-bottom: 14px; font-size: 14px; }
+  .I .tl div::before { content: ""; position: absolute; left: -23px; top: 5px; width: 9px; height: 9px; border-radius: 50%; background: #b4b8ff; box-shadow: 0 0 12px #b4b8ff; }
+  .I .tl b { color: #e4e4e7; font-weight: 500; display: block; }
+  .I .kpis { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 18px; }
+  .I .kpis div { background: #131316; border-radius: 12px; padding: 14px; font-size: 12px; }
+  .I .kpis b { display: block; color: #fff; font-size: 26px; font-weight: 600; }
+
+  @media (max-width: 760px) {
+    .E h1, .I h1 { font-size: 38px; }
+    .E .cards, .I .grid, .F .intro, .H .cols { grid-template-columns: 1fr; }
+    .F h1 { font-size: 60px; }
+    .H .huge { font-size: 64px; }
+    .H .top { grid-template-columns: 1fr 1fr; }
+    .H .cols > div { border-right: 0; border-bottom: 1px solid #111; min-height: 0; }
+    .G .body { grid-template-columns: 1fr; } .G .tree { display: none; }
+    .B .grid, .D .case { grid-template-columns: 1fr; }
+    .B aside { position: static; }
+    .C .bento { grid-template-columns: 1fr 1fr; }
+    .C .hero, .C .wide { grid-column: span 2; }
+    .D h1 { font-size: 36px; }
+    .D .metrics { grid-template-columns: 1fr 1fr; }
+    .D header .links { display: none; }
+    .A .row { flex-direction: column; gap: 4px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="picker">
+  <strong>Pick a design →</strong>
+  <button data-d="A" class="on">A · Minimal text-first</button>
+  <button data-d="B">B · Split sticky sidebar</button>
+  <button data-d="C">C · Bento grid</button>
+  <button data-d="D">D · Case-study / impact</button>
+  <button data-d="E">E · Aurora glass ✨</button>
+  <button data-d="F">F · Editorial magazine ✨</button>
+  <button data-d="G">G · Code editor ✨</button>
+  <button data-d="H">H · Swiss grid ✨</button>
+  <button data-d="I">I · Glow cards ✨</button>
+</div>
+
+<p class="note" id="note"></p>
+
+<div class="frame">
+
+<!-- ===================== A ===================== -->
+<section class="design A on" data-note="<b>A · Minimal text-first.</b> Mostly text, one accent colour, no heavy animation. It loads almost instantly and makes your writing the focus, which suits you since you already publish Java and DevOps series. Best if you want recruiters to read rather than scroll past effects.">
+  <div class="wrap">
+    <nav><span>Rajesh</span><div>Work · Writing · Resume</div></nav>
+    <h1>Rajesh — Software Engineer</h1>
+    <p class="lead">I build backend services and web apps with <b>Java, Spring Boot and React</b>. One year shipping production code at <a href="#">Koshine Tech Labs</a>. Currently writing a series on <a href="#">Java architecture</a> and <a href="#">DevOps</a>.<span class="accent"> Open to new roles.</span></p>
+
+    <h2>Experience</h2>
+    <div class="row"><div><b>Software Engineer · Koshine Tech Labs</b><small>REST APIs, CI/CD pipelines, cut report generation time by 40%</small></div><time>2025 — now</time></div>
+    <div class="row"><div><b>Intern · Previous Company</b><small>Built internal dashboard used by 30+ people</small></div><time>2024</time></div>
+
+    <h2>Selected work</h2>
+    <div class="row"><div><b>Project One ↗</b><small>Short one-line impact statement about the project</small></div><time>Next.js · Postgres</time></div>
+    <div class="row"><div><b>Project Two ↗</b><small>Short one-line impact statement about the project</small></div><time>Spring Boot · Docker</time></div>
+
+    <h2>Writing</h2>
+    <div class="row"><div><b>Java Architecture Series</b></div><time>12 chapters</time></div>
+    <div class="row"><div><b>DevOps from Zero</b></div><time>In progress</time></div>
+  </div>
+</section>
+
+<!-- ===================== B ===================== -->
+<section class="design B" data-note="<b>B · Split sticky sidebar.</b> Your name and navigation stay fixed on the left while experience and projects scroll on the right. It's a very common layout for engineering portfolios: it looks experienced and professional, and the hover highlight on each job is the only animation. Dark-first, with one teal accent.">
+  <div class="grid">
+    <aside>
+      <h1>Rajesh</h1>
+      <div class="role">Software Engineer</div>
+      <p class="tag">I build reliable backend systems and clean, accessible web interfaces.</p>
+      <div class="nav"><a class="on" href="#">About</a><a href="#">Experience</a><a href="#">Projects</a><a href="#">Writing</a></div>
+    </aside>
+    <main>
+      <p class="about">I'm a software engineer with <b>one year of industry experience</b> building production APIs and internal tools. I care about <b>clean architecture</b>, observability and shipping things that don't page people at 3am. Outside work I write long-form series on Java and DevOps.</p>
+      <div class="job"><time>2025 — Now</time><div><h3>Software Engineer · Koshine Tech Labs</h3><p>Designed and shipped REST services in Spring Boot; set up CI/CD with GitHub Actions and Docker, cutting deploy time from 30 to 8 minutes.</p><div class="chips"><span>Java</span><span>Spring Boot</span><span>React</span><span>Docker</span></div></div></div>
+      <div class="job"><time>2024</time><div><h3>Software Intern · Previous Company</h3><p>Built an internal reporting dashboard adopted by three teams.</p><div class="chips"><span>Next.js</span><span>PostgreSQL</span></div></div></div>
+      <div class="job"><time>Project</time><div><h3>Project One ↗</h3><p>One-line description of the problem and the result.</p><div class="chips"><span>TypeScript</span><span>Redis</span></div></div></div>
+    </main>
+  </div>
+</section>
+
+<!-- ===================== C ===================== -->
+<section class="design C" data-note="<b>C · Bento grid.</b> A modern, dashboard-like grid of tiles with stats, stack, status and projects. Lots of information is visible at a glance and it feels current, while still being static CSS (fast). Works well on mobile because the tiles stack.">
+  <div class="wrap">
+    <div class="bento">
+      <div class="cell hero">
+        <span class="status">Open to opportunities</span>
+        <div><div class="label">Software Engineer</div><h1>Hi, I'm Rajesh.<br>I build <em>backend systems</em> and web apps that ship.</h1></div>
+      </div>
+      <div class="cell"><div class="label">Experience</div><div class="big">1+ yr</div></div>
+      <div class="cell"><div class="label">Projects shipped</div><div class="big">8</div></div>
+      <div class="cell wide"><div class="label">Stack</div><div class="stack"><span>Java</span><span>Spring Boot</span><span>React</span><span>Next.js</span><span>PostgreSQL</span><span>Docker</span><span>AWS</span></div></div>
+      <div class="cell wide proj"><div class="shot"></div><h3>Project One</h3><p>Short description with a measurable result.</p></div>
+      <div class="cell"><div class="label">Now</div><p style="margin-top:10px;color:#e4e4e7;line-height:1.5">Software Engineer @ Koshine Tech Labs</p></div>
+      <div class="cell"><div class="label">Writing</div><p style="margin-top:10px;color:#e4e4e7;line-height:1.5">Java Architecture & DevOps series →</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== D ===================== -->
+<section class="design D" data-note="<b>D · Case-study / impact.</b> Leads with results: a metrics strip, then each project written as Problem → Approach → Result. Serif headings give it an editorial, senior feel. This works best if you have numbers to show (latency, time saved, users), which hiring managers respond to most.">
+  <header><div class="wrap"><b>Rajesh</b><div class="links"><a>Work</a><a>Writing</a><a>About</a></div><a class="btn">Resume</a></div></header>
+  <div class="wrap heroD">
+    <div class="kicker">// software engineer · backend & web</div>
+    <h1>I turn messy requirements into reliable, measurable software.</h1>
+    <p class="sub">One year building production services in Java and React. I care about performance, clean architecture and documentation people actually read.</p>
+    <div class="ctas"><a class="btn">View case studies</a><a class="btn ghost">Get in touch</a></div>
+  </div>
+  <div class="wrap"><div class="metrics">
+    <div><b>1+</b><span>years in industry</span></div>
+    <div><b>40%</b><span>faster report generation</span></div>
+    <div><b>8 min</b><span>deploys (from 30)</span></div>
+    <div><b>20+</b><span>technical articles</span></div>
+  </div></div>
+  <div class="wrap cases">
+    <h2>Case studies</h2>
+    <div class="case">
+      <div><h3>Reporting service rewrite</h3><div class="meta">Spring Boot · PostgreSQL · Redis</div></div>
+      <dl><dt>Problem</dt><dd>Monthly reports took 5+ minutes and timed out.</dd><dt>Approach</dt><dd>Moved to async jobs, added query indexes and caching.</dd><dt>Result</dt><dd><b>40% faster</b>, zero timeouts since launch.</dd></dl>
+    </div>
+    <div class="case">
+      <div><h3>CI/CD pipeline</h3><div class="meta">GitHub Actions · Docker</div></div>
+      <dl><dt>Problem</dt><dd>Manual deploys, frequent config drift.</dd><dt>Approach</dt><dd>Containerised services, automated test → build → deploy.</dd><dt>Result</dt><dd><b>30 → 8 min</b> deploys.</dd></dl>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== E ===================== -->
+<section class="design E" data-note="<b>E · Aurora glass.</b> Soft, blurred colour glows behind frosted-glass cards. It looks striking but is pure CSS, with no WebGL, so it stays fast. It's also the closest to your current cyan-purple look, just cleaner.">
+  <div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
+  <div class="wrap">
+    <span class="pill">✦ Software Engineer · Open to roles</span>
+    <h1>Building software that's<br><span>fast, clean & reliable.</span></h1>
+    <p class="sub">I'm Rajesh, an engineer with 1+ year shipping Java and React systems in production. I also write deep-dive series on architecture and DevOps.</p>
+    <div class="ctas"><a class="p">See my work</a><a class="g">Download resume</a></div>
+    <div class="cards">
+      <div class="card"><div class="ico"></div><h3>Backend systems</h3><p>Spring Boot services, REST APIs, PostgreSQL and caching.</p></div>
+      <div class="card"><div class="ico" style="background:linear-gradient(135deg,#db2777,#7c3aed)"></div><h3>Modern frontends</h3><p>React and Next.js interfaces that feel quick and accessible.</p></div>
+      <div class="card"><div class="ico" style="background:linear-gradient(135deg,#06b6d4,#22c55e)"></div><h3>DevOps & delivery</h3><p>Docker, CI/CD pipelines and cloud deploys.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== F ===================== -->
+<section class="design F" data-note="<b>F · Editorial magazine.</b> Warm paper tones, large elegant serif type, a drop cap and numbered sections, like a print magazine. Very memorable and different from typical developer sites, and a natural home for your blog series.">
+  <div class="wrap">
+    <div class="mast"><span>Vol. 01 — Portfolio</span><span>Rajesh</span><span>Software Engineer</span></div>
+    <h1>Engineering,<br>written <i>with care.</i></h1>
+    <div class="intro">
+      <p>I'm a software engineer with a year of industry experience building backend services and web applications. I like systems that are simple to reason about and pleasant to maintain.</p>
+      <p>When I'm not shipping features, I'm writing long-form guides on Java architecture and DevOps, explaining hard things in plain language.</p>
+    </div>
+    <div class="sec"><div class="num">01</div><div><h2>Experience</h2>
+      <div class="item"><em>Software Engineer, Koshine Tech Labs</em><span>2025 — now</span></div>
+      <div class="item"><em>Software Intern, Previous Company</em><span>2024</span></div></div></div>
+    <div class="sec"><div class="num">02</div><div><h2>Selected Work</h2>
+      <div class="item"><em>Project One</em><span>Spring Boot · Redis</span></div>
+      <div class="item"><em>Project Two</em><span>Next.js · Postgres</span></div></div></div>
+  </div>
+</section>
+
+<!-- ===================== G ===================== -->
+<section class="design G" data-note="<b>G · Code editor.</b> The whole site looks like an IDE, with file tree, tabs, syntax colours and a status bar. Each tab (about.ts, experience.json, projects.md) is a page. It's fun and clearly says engineer, and it's still readable for recruiters.">
+  <div class="bar"><span class="dot" style="background:#f38ba8"></span><span class="dot" style="background:#f9e2af"></span><span class="dot" style="background:#a6e3a1"></span><span style="margin-left:12px;color:#7f849c;font-size:12px">rajesh — portfolio</span></div>
+  <div class="tabs"><span class="on">about.ts</span><span>experience.json</span><span>projects.md</span><span>contact.sh</span></div>
+  <div class="body">
+    <div class="tree"><b>▾ portfolio</b><br>&nbsp;&nbsp;📄 about.ts<br>&nbsp;&nbsp;📄 experience.json<br>&nbsp;&nbsp;📁 projects<br>&nbsp;&nbsp;📁 blog<br>&nbsp;&nbsp;📄 resume.pdf</div>
+<pre><span class="ln">1</span><span class="c">// Hi there 👋</span>
+<span class="ln">2</span><span class="k">const</span> <span class="f">engineer</span> = {
+<span class="ln">3</span>  name: <span class="s">"Rajesh"</span>,
+<span class="ln">4</span>  role: <span class="s">"Software Engineer"</span>,
+<span class="ln">5</span>  experience: <span class="n">1</span>, <span class="c">// years, and counting</span>
+<span class="ln">6</span>  company: <span class="s">"Koshine Tech Labs"</span>,
+<span class="ln">7</span>  stack: [<span class="s">"Java"</span>, <span class="s">"Spring Boot"</span>, <span class="s">"React"</span>, <span class="s">"Next.js"</span>, <span class="s">"Docker"</span>],
+<span class="ln">8</span>  writing: [<span class="s">"Java Architecture"</span>, <span class="s">"DevOps Series"</span>],
+<span class="ln">9</span>  openToWork: <span class="p">true</span>,
+<span class="ln">10</span>};
+<span class="ln">11</span>
+<span class="ln">12</span><span class="k">export function</span> <span class="f">contact</span>() {
+<span class="ln">13</span>  <span class="k">return</span> <span class="s">"rajesh@example.com"</span>; <span class="cursor"></span>
+<span class="ln">14</span>}</pre>
+  </div>
+  <div class="status"><span>⎇ main</span><span>TypeScript · UTF-8 · Ln 13</span></div>
+</section>
+
+<!-- ===================== H ===================== -->
+<section class="design H" data-note="<b>H · Swiss grid.</b> Huge bold type, visible grid lines and one red accent. It's confident and design-forward, the kind of portfolio that stands out in a stack of identical dark-mode sites. Very light to load.">
+  <div class="top"><div>Rajesh ©2026</div><div>Software Engineer</div><div>Pune, India</div><div>Available →</div></div>
+  <div class="huge">Software<br>Engineer<span>.</span></div>
+  <div class="cols">
+    <div><h4>About</h4><p>One year building backend services and web apps. I care about clear architecture, good docs and shipping on time.</p></div>
+    <div><h4>Work</h4><ul><li>Koshine Tech Labs</li><li>Project One</li><li>Project Two</li></ul></div>
+    <div><h4>Elsewhere</h4><ul><li>GitHub</li><li>LinkedIn</li><li>Blog</li></ul></div>
+  </div>
+</section>
+
+<!-- ===================== I ===================== -->
+<section class="design I" data-note="<b>I · Glow cards.</b> The polished dark look used by modern developer-tool websites: a soft spotlight at the top, gradient headline and cards with thin glowing borders. Premium and modern, while the glow effects are only CSS, so it's still fast.">
+  <div class="wrap">
+    <div class="eyebrow">Software Engineer · 1+ year in industry</div>
+    <h1>I design and build<br>production-grade software.</h1>
+    <p class="sub">Backend services in Java, frontends in React, and the pipelines that ship them.</p>
+    <div class="grid">
+      <div class="card"><div class="inner"><h3>Experience</h3>
+        <div class="tl"><div><b>Software Engineer · Koshine Tech Labs</b>2025 — now · APIs, CI/CD, performance</div><div><b>Software Intern</b>2024 · Internal tooling</div></div></div></div>
+      <div class="card"><div class="inner"><h3>Impact</h3><p>Things I've moved in a year.</p>
+        <div class="kpis"><div><b>40%</b>faster reports</div><div><b>8m</b>deploy time</div><div><b>20+</b>articles</div><div><b>8</b>projects</div></div></div></div>
+    </div>
+  </div>
+</section>
+
+</div>
+
+<script>
+  const note = document.getElementById('note');
+  function show(id) {
+    document.querySelectorAll('.design').forEach(s => s.classList.toggle('on', s.classList.contains(id)));
+    document.querySelectorAll('.picker button').forEach(b => b.classList.toggle('on', b.dataset.d === id));
+    note.innerHTML = document.querySelector('.design.' + id).dataset.note;
+  }
+  document.querySelectorAll('.picker button').forEach(b => b.onclick = () => show(b.dataset.d));
+  show('A');
+</script>
+<style>
+  .devices { display: flex; gap: 32px; justify-content: center; align-items: flex-end; flex-wrap: wrap; margin: 8px auto 40px; padding: 0 16px; }
+  .dev-label { font: 12px "IBM Plex Mono", ui-monospace, monospace; color: #666; text-align: center; margin-top: 10px; }
+  .devices iframe { border: 0; display: block; transform-origin: 0 0; }
+  .laptop .scr { width: 792px; height: 512px; border: 12px solid #1c1c1e; border-bottom-width: 20px; border-radius: 14px 14px 0 0; overflow: hidden; background: #fff; }
+  .laptop iframe { width: 1280px; height: 800px; transform: scale(.6); }
+  .laptop .base { width: 900px; margin-left: -54px; height: 14px; background: linear-gradient(#d4d4d8, #9ca3af); border-radius: 0 0 14px 14px; }
+  .phone .scr { width: 254px; height: 530px; border: 10px solid #1c1c1e; border-radius: 34px; overflow: hidden; background: #fff; }
+  .phone iframe { width: 390px; height: 844px; transform: scale(.6); }
+  @media (max-width: 960px) { .laptop { zoom: .42; } }
+  html:not(.embed) .frame { display: none; }
+  html.embed .picker, html.embed #note, html.embed .devices { display: none !important; }
+  html.embed .frame { max-width: none; margin: 0; border: 0; box-shadow: none; border-radius: 0; }
+  html.embed .shell { padding: 0; max-width: none; }
+</style>
+<div class="devices">
+  <div class="laptop"><div class="scr"><iframe id="fl" title="Laptop preview"></iframe></div><div class="base"></div><div class="dev-label">Laptop · 1280px</div></div>
+  <div class="phone"><div class="scr"><iframe id="fm" title="Mobile preview"></iframe></div><div class="dev-label">Mobile · 390px</div></div>
+</div>
+<script>
+  (function () {
+    const embedId = new URLSearchParams(location.search).get('embed');
+    if (embedId) { document.documentElement.classList.add('embed'); show(embedId); return; }
+    document.getElementById('note').after(document.querySelector('.devices'));
+    const page = location.pathname.split('/').pop();
+    const base = show;
+    show = function (id) {
+      base(id);
+      document.getElementById('fl').src = page + '?embed=' + id;
+      document.getElementById('fm').src = page + '?embed=' + id;
+    };
+    show(document.querySelector('.picker button.on').dataset.d);
+  })();
+</script>
+</body>
+</html>

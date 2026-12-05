@@ -6,6 +6,7 @@ export type DocMetadata = {
   title: string;
   order: number;
   summary?: string;
+  tldr?: string[];
   slug: string;
 };
 
@@ -22,6 +23,7 @@ export type DocSeries = {
   title: string;
   description: string;
   icon?: string;
+  publishedAt?: string;
   slug: string;
   modules: DocModule[];
 };
@@ -109,6 +111,7 @@ export function getChapter(seriesSlug: string, moduleSlug: string, chapterSlug: 
       title: data.title,
       order: data.order || 0,
       summary: data.summary,
+      tldr: data.tldr,
       slug: chapterSlug,
     } as DocMetadata,
     content,
@@ -139,6 +142,7 @@ export function getSeriesMetadata(seriesSlug: string): DocSeries | null {
     title: meta.title,
     description: meta.description,
     icon: meta.icon,
+    publishedAt: meta.publishedAt,
     slug: seriesSlug,
     modules,
   };
@@ -157,7 +161,9 @@ export function getAllSeries(): DocSeries[] {
   
   return folders
     .map((folder) => getSeriesMetadata(folder))
-    .filter((series): series is DocSeries => series !== null);
+    .filter((series): series is DocSeries => series !== null)
+    // Newest series first (by publishedAt in its _meta.json).
+    .sort((a, b) => (b.publishedAt ?? '').localeCompare(a.publishedAt ?? ''));
 }
 
 // Helper: Get total chapter count for a series

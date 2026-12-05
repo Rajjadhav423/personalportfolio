@@ -1,84 +1,40 @@
-import { getSeriesMetadata, getModuleMetadata, getChapter, getAllSeries } from "@/lib/docs";
-import { DocsLayout } from "@/components/docs";
 import { notFound } from "next/navigation";
-import { MDXRemote } from "next-mdx-remote/rsc";
-import remarkGfm from "remark-gfm";
-import rehypeSlug from "rehype-slug";
-import { portfolioData } from "@/data/portfolio";
-import { mdxComponents } from "@/components/docs/MDXComponents";
+import type { Metadata } from "next";
+import { getSeriesMetadata, getModuleMetadata, getChapter, getAllSeries } from "@/lib/docs";
+import { getToc } from "@/lib/toc";
+import { DocsLayout } from "@/components/DocsLayout";
+import { Mdx } from "@/components/Mdx";
 
-interface PageProps {
-  params: Promise<{
-    series: string;
-    module: string;
-    chapter: string;
-  }>;
+type Props = { params: Promise<{ series: string; module: string; chapter: string }> };
+
+export const dynamicParams = false;
+
+export function generateStaticParams() {
+  return getAllSeries().flatMap((series) =>
+    series.modules.flatMap((module) =>
+      module.chapters.map((chapter) => ({ series: series.slug, module: module.slug, chapter: chapter.slug })),
+    ),
+  );
 }
 
-export async function generateStaticParams() {
-  const allSeries = getAllSeries();
-  const params: { series: string; module: string; chapter: string }[] = [];
-
-  for (const series of allSeries) {
-    for (const module of series.modules) {
-      for (const chapter of module.chapters) {
-        params.push({
-          series: series.slug,
-          module: module.slug,
-          chapter: chapter.slug,
-        });
-      }
-    }
-  }
-
-  return params;
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const { series: s, module: m, chapter: c } = await params;
+  const series = getSeriesMetadata(s);
+  const chapter = getChapter(s, m, c);
+  if (!series || !chapter) return {};
+  return { title: `${chapter.metadata.title} · ${series.title}`, description: chapter.metadata.summary };
 }
 
-export async function generateMetadata({ params }: PageProps) {
-  const { series: seriesSlug, module: moduleSlug, chapter: chapterSlug } = await params;
-  const series = getSeriesMetadata(seriesSlug);
-  const module = getModuleMetadata(seriesSlug, moduleSlug);
-  const chapter = getChapter(seriesSlug, moduleSlug, chapterSlug);
-
-  if (!series || !module || !chapter) {
-    return { title: "Not Found" };
-  }
-
-  return {
-    title: `${chapter.metadata.title} | ${module.title} | ${series.title} | ${portfolioData.personal.name}`,
-    description: chapter.metadata.summary,
-  };
-}
-
-export default async function ChapterPage({ params }: PageProps) {
-  const { series: seriesSlug, module: moduleSlug, chapter: chapterSlug } = await params;
-  const series = getSeriesMetadata(seriesSlug);
-  const module = getModuleMetadata(seriesSlug, moduleSlug);
-  const chapter = getChapter(seriesSlug, moduleSlug, chapterSlug);
-
-  if (!series || !module || !chapter) {
-    notFound();
-  }
-
-  const routePath = `learn/${seriesSlug}`;
+export default async function ChapterPage({ params }: Props) {
+  const { series: s, module: m, chapter: c } = await params;
+  const series = getSeriesMetadata(s);
+  const mod = getModuleMetadata(s, m);
+  const chapter = getChapter(s, m, c);
+  if (!series || !mod || !chapter) notFound();
 
   return (
-    <DocsLayout 
-      series={series} 
-      currentModule={module} 
-      currentChapter={chapter.metadata} 
-      routePath={routePath}
-    >
-      <MDXRemote
-        source={chapter.content}
-        components={mdxComponents}
-        options={{
-          mdxOptions: {
-            remarkPlugins: [remarkGfm],
-            rehypePlugins: [rehypeSlug],
-          },
-        }}
-      />
+    <DocsLayout series={series} module={mod} chapter={chapter.metadata} toc={getToc(chapter.content)}>
+      <Mdx source={chapter.content} />
     </DocsLayout>
   );
 }

@@ -1,36 +1,43 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Rajesh Jadhav: portfolio, writing & research
 
-## Getting Started
-
-First, run the development server:
+Next.js 16 (App Router), fully static. No client-side animation or UI libraries; styles are plain CSS in `src/app/globals.css`.
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev      # http://localhost:3000 (drafts are visible here)
+npm run build    # production build (drafts are hidden)
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Writing a blog post
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+1. Copy `src/content/blog/_template.mdx` to `src/content/blog/<url-slug>.mdx`.
+2. Fill in the frontmatter (`title`, `publishedAt`, `summary`, `tags`). Leave `draft: true` while writing.
+3. Write in Markdown. Use `##` / `###` for sections. Fenced code blocks are syntax-highlighted at build time; add a filename with ` ```java title="Main.java" `.
+4. Put images in `public/images/blog/` and reference them as `![alt](/images/blog/file.png)`.
+5. Remove `draft: true` to publish.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Adding a series chapter
 
-## Learn More
+Series live in `src/content/series/<series>/<module>/`. Each folder has a `_meta.json` (title, description, order). Chapters are `.mdx` files with `title`, `order` and `summary` in the frontmatter.
 
-To learn more about Next.js, take a look at the following resources:
+## Publishing a research paper
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+1. Copy `src/content/research/_template.mdx` to `src/content/research/<slug>.mdx`.
+2. Set `status`: `in-progress`, `under-review`, `preprint`, `accepted` or `published`.
+3. Put the PDF in `public/papers/` and set `pdf: "/papers/<file>.pdf"`; add `doi`, `arxiv` or `code` when available.
+4. The page includes Google Scholar `citation_*` meta tags automatically.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Files starting with `_` are never published.
 
-## Deploy on Vercel
+## Profile data
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+Experience, projects, skills and education come from `src/data/portfolio.ts`.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Environment
+
+| Variable | Purpose |
+|---|---|
+| `NEXT_PUBLIC_SITE_URL` | Your deployed URL; used for the sitemap, RSS feed and link previews |
+| `NEXT_PUBLIC_EMAILJS_SERVICE_ID`, `NEXT_PUBLIC_EMAILJS_TEMPLATE_ID`, `NEXT_PUBLIC_EMAILJS_PUBLIC_KEY` | Contact form |
+
+RSS feed: `/feed.xml` · Sitemap: `/sitemap.xml`
