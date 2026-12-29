@@ -16,10 +16,10 @@
   --mark: #f3d58a;
   --code-bg: #ece4d6;
 
-  --font-display: var(--font-instrument), "Times New Roman", serif;
-  --font-body: var(--font-plex-sans), system-ui, sans-serif;
-  --font-mono: var(--font-plex-mono), ui-monospace, monospace;
-  --font-label: var(--font-grotesk), var(--font-body);
+  --font-display: var(--font-newsreader), Georgia, "Times New Roman", serif;
+  --font-body: var(--font-inter), system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, monospace;
+  --font-label: var(--font-body);
 
   --measure: 68ch;
   --page: 1120px;
@@ -76,7 +76,8 @@ a:hover { color: var(--accent); text-decoration-color: currentColor; }
 .label {
   font-family: var(--font-label);
   font-size: 12.8px;
-  letter-spacing: .12em;
+  font-weight: 500;
+  letter-spacing: .1em;
   text-transform: uppercase;
   color: var(--ink-3);
 }
@@ -92,7 +93,7 @@ a:hover { color: var(--accent); text-decoration-color: currentColor; }
   display: flex; align-items: center; justify-content: space-between; gap: 16px;
   min-height: var(--header-h);
 }
-.masthead .brand { font-family: var(--font-label); font-weight: 700; font-size: 15px; letter-spacing: .02em; text-decoration: none; }
+.masthead .brand { font-family: var(--font-label); font-weight: 600; font-size: 15px; letter-spacing: -.01em; text-decoration: none; }
 .masthead nav { display: flex; gap: 22px; align-items: center; margin-left: auto; }
 .masthead nav a { font-family: var(--font-label); font-size: 14px; text-decoration: none; color: var(--ink-2); }
 .masthead nav a:hover, .masthead nav a[aria-current="page"] { color: var(--ink); }
@@ -119,9 +120,9 @@ a:hover { color: var(--accent); text-decoration-color: currentColor; }
 .display {
   font-family: var(--font-display);
   font-weight: 400;
-  font-size: clamp(48.8px, 9vw, 95.4px);
-  line-height: .95;
-  letter-spacing: -.02em;
+  font-size: clamp(44px, 7.2vw, 84px);
+  line-height: 1.04;
+  letter-spacing: -.025em;
   margin-top: 36px;
 }
 .display em { color: var(--accent); }
@@ -135,11 +136,11 @@ a:hover { color: var(--accent); text-decoration-color: currentColor; }
 .hero-links a { font-family: var(--font-label); font-size: 14px; }
 @media (max-width: 760px) { .intro { grid-template-columns: 1fr; gap: 16px; } }
 
-/* ---------- stat strip (numbers in grotesk) ---------- */
+/* ---------- stat strip (tabular numbers in Inter) ---------- */
 .stats { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--rule-strong); border-bottom: 1px solid var(--rule); margin-top: 48px; }
 .stats div { padding: 18px 16px 16px 0; }
 .stats div + div { padding-left: 16px; border-left: 1px solid var(--rule); }
-.stats b { display: block; font-family: var(--font-label); font-weight: 500; font-size: 31.25px; letter-spacing: -.02em; }
+.stats b { display: block; font-family: var(--font-label); font-weight: 600; font-size: 31.25px; letter-spacing: -.025em; font-variant-numeric: tabular-nums; }
 .stats span { font-size: 13.5px; color: var(--ink-3); }
 @media (max-width: 680px) {
   .stats { grid-template-columns: 1fr 1fr; }
@@ -291,9 +292,9 @@ a:hover { color: var(--accent); text-decoration-color: currentColor; }
 .prose table { width: 100%; border-collapse: collapse; font-size: 15px; display: block; overflow-x: auto; }
 .prose th, .prose td { text-align: left; padding: 8px 12px; border-bottom: 1px solid var(--rule); vertical-align: top; }
 .prose th { font-weight: 600; border-bottom: 1px solid var(--rule-strong); }
-.prose :not(pre) > code { font-family: var(--font-mono); font-size: .86em; background: var(--code-bg); padding: .1em .35em; }
+.prose :not(pre) > code { font-family: var(--font-mono); font-size: .84em; background: var(--code-bg); padding: .1em .35em; }
 .prose pre {
-  font-family: var(--font-mono); font-size: 14px; line-height: 1.65;
+  font-family: var(--font-mono); font-size: 13.5px; line-height: 1.65;
   background: var(--code-bg); border: 1px solid var(--rule); padding: 16px 18px; overflow-x: auto;
 }
 .prose pre code { background: none; padding: 0; font-size: inherit; }
@@ -312,9 +313,9 @@ a:hover { color: var(--accent); text-decoration-color: currentColor; }
 .sec > *, .split > *, .intro > *, .docs > *, .module > *, .row > *, .job-head > *, .toolkit > * { min-width: 0; }
 .hero-links a, .prose a, .prose :not(pre) > code, .row-tags { overflow-wrap: anywhere; }
 
-/* Articles use two typefaces: the serif for the title and ## sections, Plex Sans for everything else.
-   The serif has a single weight, so never let the browser fake bold or italic versions of it. */
-.display, .sec-title, .sec-num, .row-title, .article-head h1, .index-head h1, .prose h2, .docs-nav h2, .pager a span:last-child { font-synthesis: none; }
+/* Articles use two typefaces: Newsreader for titles and ## sections, Inter for everything else.
+   Disable synthetic bold/italic and enable optical sizing for crisp hierarchy across sizes. */
+.display, .sec-title, .sec-num, .row-title, .article-head h1, .index-head h1, .prose h2, .docs-nav h2, .pager a span:last-child { font-synthesis: none; font-optical-sizing: auto; }
 .prose h2 strong, .prose h2 code { font-weight: inherit; font-family: inherit; background: none; padding: 0; font-size: inherit; }
 
 /* ---------- counts strip (each cell links to its section) ---------- */
